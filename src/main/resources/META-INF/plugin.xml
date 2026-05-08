@@ -1,0 +1,33 @@
+<idea-plugin>
+    <id>com.pengli.idea.copycontext</id>
+    <name>Copy Context For AI</name>
+    <vendor>Peng Li</vendor>
+    <description><![CDATA[
+    Copies the current editor line with two lines of surrounding context, file path, line numbers, and a Markdown code fence for AI tools.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.pengli.idea.copycontext.CopyContextSettings"/>
+        <applicationConfigurable
+            instance="com.pengli.idea.copycontext.CopyContextConfigurable"
+            displayName="Copy Context For AI"/>
+        <notificationGroup id="Copy Context For AI" displayType="BALLOON"/>
+        <postStartupActivity implementation="com.pengli.idea.copycontext.CopyContextForAiStartupActivity"/>
+    </extensions>
+
+    <actions>
+        <action
+            id="com.pengli.idea.copycontext.CopyContextForAiAction"
+            class="com.pengli.idea.copycontext.CopyContextForAiAction"
+            text="Copy Context For AI"
+            description="Copy the current line with surrounding context for AI tools">
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt shift C" replace-all="true"/>
+            <keyboard-shortcut keymap="Mac OS X" first-keystroke="meta alt shift C" replace-all="true"/>
+            <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="meta alt shift C" replace-all="true"/>
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
